@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; media-src blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060606">
+  <meta name="referrer" content="no-referrer">
+  <title>QR-1</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="chamber">
+    <header>
+      <h1>Its whole brain is in the code you scanned.</h1>
+      <p class="meta"><span id="bytes" hidden></span><span>simulation</span></p>
+    </header>
+
+    <section class="stage" aria-label="Robot simulation">
+      <canvas id="figure" aria-label="Humanoid in a dark room"></canvas>
+    </section>
+
+    <div class="console">
+      <section id="scan" class="scan" aria-label="Load a QR code">
+        <p id="status" role="status">Open a picture of the code.</p>
+        <div class="actions">
+          <button id="choose" type="button">Choose picture</button>
+          <input id="file" type="file" accept="image/*" hidden>
+          <button id="camera" type="button">Use camera</button>
+        </div>
+      </section>
+
+      <div id="walk" class="walk" hidden>
+        <div class="readout">
+          <p><span id="falls" aria-live="polite">0</span> falls</p>
+          <button id="show" class="text-button" type="button" hidden>Show code</button>
+        </div>
+        <div class="steering">
+          <div id="pad" class="pad" role="group" tabindex="0"
+            aria-label="Steer using the pad or arrow keys. Use a second finger or Q and E to move sideways.">
+            <span class="pad-x"></span><span class="pad-y"></span><span id="thumb"></span>
+          </div>
+          <span class="pad-label">Steer</span>
+        </div>
+      </div>
+      <details class="about">
+        <summary>About this simulation</summary>
+        <div>
+          <p>Not in the code: the body, the physics, the drawing.</p>
+          <a href="./licences.html">Licences</a>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <dialog id="scan-dialog" aria-label="Scan a QR code with the camera">
+    <button id="close-camera" class="dialog-close" type="button">Close</button>
+    <p id="camera-status" role="status">Opening camera…</p>
+    <video id="viewfinder" playsinline muted></video>
+  </dialog>
+
+  <dialog id="code-dialog" aria-label="QR code for the current brain">
+    <button id="close-code" class="dialog-close" type="button">Close</button>
+    <p id="code-status">This is the code it’s running.</p>
+    <canvas id="code" aria-label="QR code containing the current brain"></canvas>
+  </dialog>
+</body>
+</html>
