@@ -224,3 +224,4 @@ dialog p { font-size: 14px; }
   .console { min-height: 144px; }
   .pad { width: 102px; }
 }
+.hint { color: var(--quiet); }
